@@ -51,7 +51,8 @@ function update(dt) {
   const p = state.plane, s = state.sortie;
   const event = stepPlane(p, input.axis(), input, dt, state.time);
   const cue = stepMissions(s, p, pressed, dt);
-  if (cue === 'ring') audio.ring();
+  if (cue === 'ring') { audio.ring(); status.textContent = s.message; }
+  if (cue === 'dropHit') status.textContent = s.message;
   if (cue === 'dropHit') audio.dropHit();
   if (cue === 'splash') audio.splash();
   if (p.stalled && state.time - stallBeepAt > 0.85) { stallBeepAt = state.time; audio.stall(); }
